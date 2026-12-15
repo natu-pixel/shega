@@ -108,6 +108,10 @@ button { border: 0; }
   pointer-events: none;
 }
 .hero-intro a, .hero-intro button { pointer-events: auto; }
+.shega-story-wordmark { position: absolute; right: var(--gutter); bottom: clamp(25px, 5vh, 52px); left: var(--gutter); color: #fff; text-shadow: 0 3px 24px rgba(0,0,0,.3); }
+.shega-story-wordmark > span { display: block; margin-bottom: 4px; font-size: clamp(17px, 2.4vw, 26px); font-weight: 500; }
+.shega-story-wordmark h1 { display: flex; align-items: flex-start; margin: 0; font-size: clamp(48px, 11.1vw, 160px); font-weight: 900; line-height: .82; letter-spacing: -.075em; white-space: nowrap; }
+.shega-story-wordmark sup { margin: .02em 0 0 .12em; font-size: .22em; line-height: 1; letter-spacing: 0; }
 .intro-top { display: contents; }
 .intro-top > p {
   position: absolute;

@@ -390,6 +390,10 @@ export function ScrollStory({ chapters = CHAPTERS, introduction = true }: { chap
             <div className="intro-top">
               <TypewriterIntro />
             </div>
+            <div className="shega-story-wordmark">
+              <span>©{new Date().getFullYear()}</span>
+              <h1>SHEGA EVENTS<sup>®</sup></h1>
+            </div>
           </div>
         ) : <h1 className="sr-only">Shega Events: {chapter.name}</h1>}
 
