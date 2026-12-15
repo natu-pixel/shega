@@ -90,9 +90,9 @@ button { border: 0; }
 .skip-story-button span { color: var(--orange); font-size: 16px; }
 .scroll-story[data-introduction="false"] .story-stage { --intro: 0; }
 .story-canvas, .story-poster, .film-shade { position: absolute; inset: 0; width: 100%; height: 100%; }
-.story-canvas { z-index: -2; opacity: 0; }
-.story-poster { z-index: -3; width: 100%; height: 100%; }
-.story-poster img { object-fit: cover !important; width: 100% !important; height: 100% !important; }
+.story-canvas { z-index: 0; opacity: 0; }
+.story-poster { z-index: -1; width: 100%; height: 100%; overflow: hidden; }
+.story-poster img { display: block; object-fit: cover !important; object-position: center !important; width: 100% !important; height: 100% !important; }
 .film-shade { z-index: -1; pointer-events: none; background: linear-gradient(180deg, rgba(0,0,0,.35) 0%, transparent 35%, rgba(5,5,5,.18) 55%, rgba(5,5,5,.88) 100%); }
 
 /* Hero intro */
@@ -112,6 +112,7 @@ button { border: 0; }
 .shega-story-wordmark > span { display: block; margin-bottom: 4px; font-size: clamp(17px, 2.4vw, 26px); font-weight: 500; }
 .shega-story-wordmark h1 { display: flex; align-items: flex-start; width: 100%; margin: 0; font-size: clamp(42px, 9.2vw, 124px); font-weight: 900; line-height: .88; letter-spacing: -.075em; white-space: nowrap; }
 .shega-story-wordmark sup { margin: .02em 0 0 .12em; font-size: .22em; line-height: 1; letter-spacing: 0; }
+.hero-intro .shega-story-wordmark h1 { font-size: clamp(40px, 9vw, 122px) !important; line-height: .88; white-space: nowrap; }
 .intro-top { display: contents; }
 .intro-top > p {
   position: absolute;
