@@ -285,8 +285,8 @@ button { border: 0; }
 .shega-hero-topline { position: absolute; z-index: 2; top: clamp(24px, 5vh, 48px); left: var(--gutter); right: var(--gutter); display: flex; align-items: center; justify-content: flex-end; gap: 24px; }
 .shega-hero-cta { display: inline-flex; align-items: center; gap: 18px; min-height: 44px; padding: 0 8px 0 18px; border-radius: 999px; background: var(--orange); color: #fff; font-size: 12px; font-weight: 600; }
 .shega-hero-cta span { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: #fff; color: var(--orange); font-size: 17px; }
-.shega-hero-controls { display: flex; align-items: center; gap: 12px; padding: 5px 7px; border: 1px solid rgba(255,255,255,.55); border-radius: 999px; background: rgba(10,10,10,.32); backdrop-filter: blur(12px); }
-.shega-hero-controls button { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: transparent; color: #fff; font-size: 18px; }
+.shega-hero-controls { display: flex; align-items: center; gap: 8px; padding: 0; border: 0; border-radius: 0; background: transparent; backdrop-filter: none; }
+.shega-hero-controls button { display: grid; place-items: center; width: 36px; height: 36px; border: 1px solid rgba(255,255,255,.5); border-radius: 50%; background: rgba(10,10,10,.25); color: #fff; font-size: 18px; backdrop-filter: blur(8px); }
 .shega-hero-controls button:hover { background: rgba(255,255,255,.16); }
 .shega-hero-controls span { font-size: 10px; letter-spacing: .08em; white-space: nowrap; }
 .shega-hero-controls i { margin: 0 4px; color: rgba(255,255,255,.55); font-style: normal; }

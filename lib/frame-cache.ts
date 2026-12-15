@@ -1,4 +1,4 @@
-import { ETFC_SEQUENCE_END_FRAME, FIRST_SEQUENCE_END_FRAME, OPENING_STILLS_END_FRAME, frameUrl, type Chapter } from "./story";
+import { frameUrl, type Chapter } from "./story";
 
 type FrameImage = ImageBitmap | HTMLImageElement;
 export type DecodedFrame = {
@@ -106,14 +106,8 @@ export class FrameCache {
   }
 
   private normalizeIndex(chapter: Chapter, index: number): number {
-    if (this.frameStride === 1 || chapter.id !== "shega") return index;
-    if (index < OPENING_STILLS_END_FRAME) return 0;
-    const start = index < ETFC_SEQUENCE_END_FRAME
-      ? OPENING_STILLS_END_FRAME
-      : index < FIRST_SEQUENCE_END_FRAME
-        ? ETFC_SEQUENCE_END_FRAME
-        : FIRST_SEQUENCE_END_FRAME;
-    return start + Math.floor((index - start) / this.frameStride) * this.frameStride;
+    if (this.frameStride === 1) return index;
+    return Math.floor(index / this.frameStride) * this.frameStride;
   }
 
   private pump() {

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import { HeroSlider } from "@/components/hero-slider";
+import { ScrollStory } from "@/components/scroll-story";
 import { Brand } from "@/components/brand";
 import Navbar from "@/components/Navbar";
 import { CONTACT_CHANNELS, CONTACT_EMAIL, SITE_NAME } from "@/lib/site";
@@ -46,7 +46,7 @@ export default function ShegaLandingPage() {
       <Navbar />
       {/* 1. Hero */}
       <section id="experience" className="shega-hero-slot" aria-label="Shega Events">
-        <HeroSlider />
+        <ScrollStory />
       </section>
 
       {/* 2. About */}
