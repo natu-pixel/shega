@@ -110,7 +110,7 @@ button { border: 0; }
 .hero-intro a, .hero-intro button { pointer-events: auto; }
 .shega-story-wordmark { position: absolute; right: var(--gutter); bottom: clamp(25px, 5vh, 52px); left: var(--gutter); color: #fff; text-shadow: 0 3px 24px rgba(0,0,0,.3); }
 .shega-story-wordmark > span { display: block; margin-bottom: 4px; font-size: clamp(17px, 2.4vw, 26px); font-weight: 500; }
-.shega-story-wordmark h1 { display: flex; align-items: flex-start; margin: 0; font-size: clamp(48px, 11.1vw, 160px); font-weight: 900; line-height: .82; letter-spacing: -.075em; white-space: nowrap; }
+.shega-story-wordmark h1 { display: flex; align-items: flex-start; width: 100%; margin: 0; font-size: clamp(42px, 9.2vw, 124px); font-weight: 900; line-height: .88; letter-spacing: -.075em; white-space: nowrap; }
 .shega-story-wordmark sup { margin: .02em 0 0 .12em; font-size: .22em; line-height: 1; letter-spacing: 0; }
 .intro-top { display: contents; }
 .intro-top > p {
@@ -126,6 +126,7 @@ button { border: 0; }
   letter-spacing: -.035em;
 }
 .typewriter-cursor { display: inline-block; width: 1px; height: .9em; margin-left: 3px; vertical-align: -.08em; background: currentColor; animation: typewriter-blink .8s steps(1, end) infinite; }
+.hero-intro .intro-top > p { color: #fff; text-shadow: 0 1px 12px rgba(0,0,0,.75); }
 @keyframes typewriter-blink { 50% { opacity: 0; } }
 .hero-title { container-type: size; flex: 0 1 calc(var(--hero-name-size) * .8 + var(--hero-title-gap) + var(--hero-descriptor-size)); min-height: 0; margin-bottom: clamp(12px, 2.8svh, 25px); }
 .hero-intro h1 {
