@@ -112,7 +112,7 @@ button { border: 0; }
 .shega-story-wordmark > span { display: block; margin-bottom: 4px; font-size: clamp(17px, 2.4vw, 26px); font-weight: 500; }
 .shega-story-wordmark h1 { display: flex; align-items: flex-start; width: 100%; margin: 0; font-size: clamp(42px, 9.2vw, 124px); font-weight: 900; line-height: .88; letter-spacing: -.075em; white-space: nowrap; }
 .shega-story-wordmark sup { margin: .02em 0 0 .12em; font-size: .22em; line-height: 1; letter-spacing: 0; }
-.hero-intro .shega-story-wordmark h1 { font-size: clamp(40px, 9vw, 122px) !important; line-height: .88; white-space: nowrap; }
+.hero-intro .shega-story-wordmark h1 { font-size: clamp(54px, 10.5vw, 142px) !important; line-height: .88; white-space: nowrap; }
 .intro-top { display: contents; }
 .intro-top > p {
   position: absolute;

@@ -152,7 +152,8 @@ export function ScrollStory({ chapters = CHAPTERS, introduction = true }: { chap
           setAutoPlaying(false);
         }
       }
-      const sample = sampleStory(distance, counts);
+      // Hold on the first ETFC frame as a clean hero cover until the visitor scrolls.
+      const sample = sampleStory(distance < 0.55 ? 0 : (distance - 0.55) * total / Math.max(0.01, total - 0.55), counts);
       const delta = previousTime ? time - previousTime : 16.67;
       previousTime = time;
       if (sample.chapter !== previousChapter) {
