@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
 import Navbar from "@/components/Navbar";
 import type { EventItem } from "@/components/event-gallery";
 import { getLocalPreviewEvents } from "@/lib/admin-preview";
@@ -39,7 +39,7 @@ export default function GalleryContent() {
               const detailHref = `/events/${event.slug}`;
               const shape = index % 4;
               return (
-                <a className={`gallery-tile gallery-tile-${shape}`} href={detailHref} key={event.slug ?? `${event.title}-${index}`} aria-label={`View ${event.title} album`}>
+                <a className={`gallery-tile gallery-tile-${shape}`} href={detailHref} key={event.slug ?? `${event.title}-${index}`} aria-label={`View ${event.title} album`} style={{ "--fan-offset": `${Math.min(index, 8) * 13}px`, "--fan-angle": `${(index % 5 - 2) * 0.65}deg` } as CSSProperties}>
                   <img src={event.image} alt={`${event.title} event`} loading={index < 3 ? "eager" : "lazy"} />
                   <span className="gallery-tile-shade" />
                   <span className="gallery-tile-index">{String(index + 1).padStart(2, "0")}</span>

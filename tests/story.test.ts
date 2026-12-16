@@ -17,19 +17,22 @@ test("the hero is one chapter with documented, dateless copy", () => {
 
 test("frame URLs play the opening stills and both remaining PNG sequences", () => {
   const [chapter] = CHAPTERS;
-  // Opening stills: 1.webp..5.webp.
+  // Opening stills: 1.webp..5.webp (indices 0-4).
   assert.equal(frameUrl(chapter, 0), "/frames/PNG%20Sequence/1.webp?v=opening-photos-2");
   assert.equal(frameUrl(chapter, 4), "/frames/PNG%20Sequence/5.webp?v=opening-photos-2");
-  // First remaining sequence: four-digit names 0001..0750.
-  assert.equal(frameUrl(chapter, 5), "/frames/PNG%20Sequence/0001.webp");
-  assert.equal(frameUrl(chapter, 754), "/frames/PNG%20Sequence/0750.webp");
-  // Second remaining sequence: "Shega Website Video 01000..01733".
-  assert.equal(frameUrl(chapter, 755), "/frames/PNG%20Sequence/Shega%20Website%20Video%2001000.webp");
+  // ETFC sequence: ETFC_22.webp..ETFC_499.webp (indices 5-452, 448 frames).
+  assert.equal(frameUrl(chapter, 5), "/frames/PNG%20Sequence/ETFC_22.webp");
+  assert.equal(frameUrl(chapter, 452), "/frames/PNG%20Sequence/ETFC_499.webp");
+  // Third sequence: four-digit names 0001..0750 (indices 453-1202, 750 frames).
+  assert.equal(frameUrl(chapter, 453), "/frames/PNG%20Sequence/0001.webp");
+  assert.equal(frameUrl(chapter, 1202), "/frames/PNG%20Sequence/0750.webp");
+  // Fourth sequence: "Shega Website Video 01000..01733" (indices 1203-1936, 734 frames).
+  assert.equal(frameUrl(chapter, 1203), "/frames/PNG%20Sequence/Shega%20Website%20Video%2001000.webp");
   assert.equal(frameUrl(chapter, chapter.frames - 1), "/frames/PNG%20Sequence/Shega%20Website%20Video%2001733.webp");
   // Out-of-range indices clamp to the part boundaries rather than escaping the folder.
   assert.equal(frameUrl(chapter, -5), "/frames/PNG%20Sequence/1.webp?v=opening-photos-2");
   assert.equal(frameUrl(chapter, 5000), "/frames/PNG%20Sequence/Shega%20Website%20Video%2001733.webp");
-  assert.equal(chapter.frames, 1489);
+  assert.equal(chapter.frames, 1937);
 });
 
 test("every first, last and sampled hero frame has a served WebP copy", () => {
@@ -40,7 +43,7 @@ test("every first, last and sampled hero frame has a served WebP copy", () => {
     const file = decodeURIComponent(frameUrl(chapter, index).split("/").pop() ?? "");
     assert.ok(existsSync(new URL(file, FRAMES)), `Missing served frame: ${file}`);
   }
-  assert.equal(posterUrl(chapter), "/frames/PNG%20Sequence/0001.webp");
+  assert.equal(posterUrl(chapter), "/frames/PNG%20Sequence/0001.webp"); // poster = first 4-digit frame
   const poster = decodeURIComponent(posterUrl(chapter).split("/").pop() ?? "");
   assert.ok(existsSync(new URL(poster, FRAMES)), `Missing poster frame: ${poster}`);
 });
@@ -48,9 +51,12 @@ test("every first, last and sampled hero frame has a served WebP copy", () => {
 test("a chapter revision invalidates both frame and poster URLs", () => {
   const [chapter] = CHAPTERS;
   const revised = { ...chapter, assetRevision: "abc123" };
+  // Opening still: combines the fixed "opening-photos-2" version and the chapter revision.
   assert.equal(frameUrl(revised, 0), "/frames/PNG%20Sequence/1.webp?v=opening-photos-2&r=abc123");
+  // Poster (0001.webp = first 4-digit frame): uses plain revision query.
   assert.equal(posterUrl(revised), "/frames/PNG%20Sequence/0001.webp?v=abc123");
-  assert.equal(frameUrl(chapter, 0).includes("?"), false);
+  // Unrevised opening still: has the fixed version query but no revision.
+  assert.equal(frameUrl(chapter, 0), "/frames/PNG%20Sequence/1.webp?v=opening-photos-2");
 });
 
 test("the displayed brand asset matches its original-source provenance", () => {

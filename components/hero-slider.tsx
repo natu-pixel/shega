@@ -39,6 +39,13 @@ export function HeroSlider() {
         ))}
       </div>
       <div className="shega-hero-shade" aria-hidden="true" />
+      <div className="shega-hero-topline">
+        <div className="shega-hero-controls" aria-label="Choose hero image">
+          <button type="button" onClick={() => show(active - 1)} aria-label="Previous image">←</button>
+          <span>{String(active + 1).padStart(2, "0")} <i>/</i> {String(slides.length).padStart(2, "0")}</span>
+          <button type="button" onClick={() => show(active + 1)} aria-label="Next image">→</button>
+        </div>
+      </div>
       <div className="shega-hero-wordmark">
         <span>©{new Date().getFullYear()}</span>
         <h1>SHEGA EVENTS<sup>®</sup></h1>

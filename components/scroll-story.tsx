@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from "react";
 import { FrameCache } from "@/lib/frame-cache";
-import { CHAPTERS, posterUrl, type Chapter } from "@/lib/story";
+import { CHAPTERS, type Chapter } from "@/lib/story";
 import { chapterStart, clamp, coverRect, easeFrame, PLAYBACK_SCREENS, sampleStory, travelScreens } from "@/lib/timeline";
 
 const motionQuery = "(prefers-reduced-motion: reduce)";
@@ -191,7 +191,7 @@ export function ScrollStory({ chapters = CHAPTERS, introduction = true }: { chap
       section.dataset.targetFrame = String(Math.round(sample.frame) + 1);
       section.dataset.chapter = current.id;
 
-      if (image) {
+      if (image && distance >= 0.55) {
         canvas.style.opacity = "1";
         const backingWidth = Math.max(1, Math.round(width * dpr));
         const backingHeight = Math.max(1, Math.round(height * dpr));
@@ -220,7 +220,7 @@ export function ScrollStory({ chapters = CHAPTERS, introduction = true }: { chap
           chapterReady = true;
           setReady(true);
         }
-      } else if (!chapterReady) {
+      } else if (!chapterReady || distance < 0.55) {
         canvas.style.opacity = "0";
       }
       if (time - lastStats > 200) {
@@ -376,7 +376,7 @@ export function ScrollStory({ chapters = CHAPTERS, introduction = true }: { chap
       <div className="story-stage" ref={stageRef}>
         <div className="story-poster">
           <img
-            src={posterUrl(chapter)}
+            src="/events/keberaf/03-concert.jpg"
             alt=""
             loading="eager"
             fetchPriority="high"
@@ -399,22 +399,12 @@ export function ScrollStory({ chapters = CHAPTERS, introduction = true }: { chap
         ) : <h1 className="sr-only">Shega Events: {chapter.name}</h1>}
 
         <div className="bridge-title" aria-hidden="true">
-          <span className="eyebrow">NEXT CHAPTER / {String(titleChapter + 1).padStart(2, "0")}</span>
-          <p>{chapters[titleChapter]?.name}</p>
-          <span className="bridge-line">{chapters[titleChapter]?.line}</span>
+          <p>SHEGA EVENTS</p>
         </div>
         <div className="exit-title" aria-hidden="true">
-          <span className="eyebrow">THE FEELING DOESN&apos;T END HERE</span>
-          <p>Some moments<br />stay with you.</p>
+          <p>SHEGA EVENTS</p>
         </div>
         <div className="story-footer">
-          <div className="chapter-caption">
-            <span className="eyebrow">
-              {chapters.length > 1 ? `${String(active + 1).padStart(2, "0")} / ` : ""}
-              {chapter.eyebrow}
-            </span>
-            <p>{chapter.name} <span>In the moment.</span></p>
-          </div>
           <div className="scroll-cue" aria-hidden="true"><span className="scroll-line" />SCROLL TO FLY</div>
           {!reducedMotion && (
             <div className="story-footer-controls">

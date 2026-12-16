@@ -24,7 +24,7 @@ CREATE TABLE IF NOT EXISTS content_meta (
   key TEXT PRIMARY KEY NOT NULL,
   value TEXT NOT NULL
 );
-
+s
 CREATE TABLE IF NOT EXISTS admin_login_attempts (
   ip_key TEXT PRIMARY KEY NOT NULL,
   attempts INTEGER NOT NULL,

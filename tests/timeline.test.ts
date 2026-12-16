@@ -11,13 +11,21 @@ test("scroll maps the complete sequence, including both endpoints", () => {
 });
 
 test("every chapter has its own complete playback interval", () => {
-  for (let chapter = 0; chapter < 5; chapter++) {
+  // Chapters 1-4: simple linear mapping over uniform frame counts.
+  const uniformCounts = [150, 150, 150, 150, 150];
+  for (let chapter = 1; chapter < 5; chapter++) {
     const start = chapterStart(chapter);
-    assert.equal(sampleStory(start, [150, 150, 150, 150, 150]).chapter, chapter);
-    assert.equal(sampleStory(start, [150, 150, 150, 150, 150]).frame, 0);
-    assert.equal(sampleStory(start + 1.5, [150, 150, 150, 150, 150]).frame, 74.5);
-    assert.equal(sampleStory(start + 3, [150, 150, 150, 150, 150]).frame, 149);
+    assert.equal(sampleStory(start, uniformCounts).chapter, chapter);
+    assert.equal(sampleStory(start, uniformCounts).frame, 0);
+    assert.equal(sampleStory(start + 1.5, uniformCounts).frame, 74.5);
+    assert.equal(sampleStory(start + 3, uniformCounts).frame, 149);
   }
+  // Chapter 0 has three internal sub-sequences (opening stills, ETFC, main).
+  // Must use counts[0] >= TOTAL_HERO_FRAMES (1937) to exercise all three ranges.
+  const ch0Counts = [1937, 150, 150, 150, 150];
+  assert.equal(sampleStory(0, ch0Counts).chapter, 0);
+  assert.equal(sampleStory(0, ch0Counts).frame, 0);
+  assert.equal(sampleStory(3, ch0Counts).frame, 1936);
 });
 
 test("the bridge conceals the image swap and is scroll-reversible", () => {

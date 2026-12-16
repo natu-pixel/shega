@@ -44,10 +44,8 @@ export default function ShegaLandingPage() {
   return (
     <main className="shega-page">
       <Navbar />
-      {/* 1. Hero */}
-      <section id="experience" className="shega-hero-slot" aria-label="Shega Events">
-        <ScrollStory />
-      </section>
+      {/* The opening cover is the first frame of the scroll-driven hero story. */}
+      <ScrollStory />
 
       {/* 2. About */}
       <section id="about" className="shega-about-section">
