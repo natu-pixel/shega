@@ -21,7 +21,7 @@ export function BlogPreview() {
   return (
     <section id="journal" className="shega-news-section" aria-labelledby="news-title">
       <div className="shega-container">
-        <div className="shega-news-masthead"><span>SHEGA EVENTS&nbsp; / &nbsp;NEWSROOM</span><span>ADDIS ABABA · ETHIOPIA</span></div>
+        <div className="shega-news-masthead"><span>SHEGA EVENTS&nbsp; / &nbsp;NEWSROOM</span></div>
         <div className="shega-news-heading">
           <div><p className="shega-services-kicker">LATEST UPDATES</p><h2 id="news-title">The latest<br />from Shega.</h2></div>
           <Link href="/blog" className="shega-news-all">All news <span aria-hidden="true">↗</span></Link>
