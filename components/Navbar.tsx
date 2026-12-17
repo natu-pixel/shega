@@ -18,9 +18,9 @@ const DEFAULT_LINKS: NavLink[] = [
   { label: "Home", href: "#experience" },
   { label: "About", href: "#about" },
   { label: "Events", href: "#events" },
+  { label: "Blog", href: "/#journal" },
   { label: "Upcoming", href: "#upcoming" },
   { label: "Gallery", href: "/gallery" },
-  { label: "Blog", href: "/blog" },
   { label: "Contact", href: "#contact" },
 ];
 
