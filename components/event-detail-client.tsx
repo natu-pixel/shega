@@ -31,10 +31,21 @@ export function EventDetailClient({ slug, fallback }: { slug: string; fallback?:
 
   useEffect(() => setActivePhoto(0), [event?.slug]);
 
+  const photos = event ? [...new Set([event.image, ...(event.gallery ?? [])].filter(Boolean))] : [];
+
+  useEffect(() => {
+    if (photos.length < 2 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const timer = window.setInterval(() => {
+      if (document.visibilityState === "visible") {
+        setActivePhoto((index) => (index + 1) % photos.length);
+      }
+    }, 4000);
+    return () => window.clearInterval(timer);
+  }, [event?.slug, photos.length]);
+
   if (!event && !loaded) return <main className="event-detail-page"><p className="event-detail-loading">Loading event…</p></main>;
   if (!event) return <main className="event-detail-page"><header className="event-detail-header"><Link className="event-detail-brand" href="/" aria-label="Shega Events home"><Image src="/brand/shega-events-black.png" alt="Shega Events" width={150} height={150} unoptimized /></Link><Link className="event-detail-back" href="/gallery">← Back to gallery</Link></header><p className="event-detail-loading">Event not found.</p></main>;
 
-  const photos = [...new Set([event.image, ...(event.gallery ?? [])].filter(Boolean))];
   const changePhoto = (direction: number) => setActivePhoto((index) => (index + direction + photos.length) % photos.length);
 
   return (

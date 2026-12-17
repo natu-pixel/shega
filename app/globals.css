@@ -400,15 +400,16 @@ button { border: 0; }
 @keyframes fx-caret { 50% { border-color: transparent; } }
 .shega-services-heading p { max-width: 300px; margin: 0 0 4px; color: #625b54; font-size: 13px; line-height: 1.55; }
 .shega-services-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
-.shega-service-card { min-height: 190px; padding: 22px; background: #fff; border-radius: 5px; }
-.shega-service-card-quote { position: relative; display: block; color: #fff; background: #df611d; text-decoration: none; transition: background .2s ease, transform .2s ease; }
+.shega-service-card { min-height: 190px; padding: 22px; color: #fff; background: #df611d; border-radius: 5px; transition: background .2s ease, transform .2s ease; }
+.shega-service-card:not(.shega-service-card-quote):hover { background: #c85116; transform: translateY(-3px); }
+.shega-service-card-quote { position: relative; display: block; text-decoration: none; }
 .shega-service-card-quote:hover { background: #c85116; transform: translateY(-3px); }
 .shega-service-card-quote > span, .shega-service-card-quote p { color: rgba(255,255,255,.82); }
 .shega-service-card-quote h3 { color: #fff; }
 .shega-service-card-quote b { position: absolute; top: 20px; right: 22px; font-size: 20px; font-weight: 500; }
-.shega-service-card > span { color: #df611d; font-size: 10px; font-weight: 800; }
-.shega-service-card h3 { margin: 46px 0 8px; font-size: clamp(18px, 2vw, 25px); letter-spacing: -.04em; }
-.shega-service-card p { max-width: 280px; margin: 0; color: #6c655e; font-size: 11px; line-height: 1.5; }
+.shega-service-card > span { color: #fff; font-size: 12px; font-weight: 800; }
+.shega-service-card h3 { margin: 46px 0 8px; color: #fff; font-size: clamp(18px, 2vw, 25px); letter-spacing: -.04em; }
+.shega-service-card p { max-width: 280px; margin: 0; color: rgba(255,255,255,.92); font-size: 12px; line-height: 1.55; }
 .shega-services-cta { display: inline-flex; gap: 24px; align-items: center; margin-top: 20px; padding: 12px 15px; background: #df611d; color: white; font-size: 10px; font-weight: 700; text-decoration: none; }
 .shega-services-cta:hover { background: #bd4d12; }
 

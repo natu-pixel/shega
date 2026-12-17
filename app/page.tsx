@@ -94,7 +94,7 @@ export default function ShegaLandingPage() {
                 <span>{number}</span><h3>{title}</h3><p>{detail}</p>
               </article>
             ))}
-            <a className="shega-service-card shega-service-card-quote" href="#contact">
+            <a className="shega-service-card shega-service-card-quote" href="#international-artists">
               <span>04</span><h3>Request a quote</h3><p>Tell us what you’re planning and let’s make it happen.</p>
               <b aria-hidden="true">↗</b>
             </a>
@@ -134,7 +134,7 @@ export default function ShegaLandingPage() {
       <section id="contact" className="shega-dark-section">
         <div className="shega-container">
           <div className="shega-switcher-header">
-            <h2 className="shega-section-title-lg">INTERNATIONAL<br />ARTISTS</h2>
+            <h2 id="international-artists" className="shega-section-title-lg">INTERNATIONAL<br />ARTISTS</h2>
             <p className="international-artists-heading-note">CURATED LIVE EXPERIENCES<br />FROM ADDIS ABABA &amp; BEYOND</p>
           </div>
 
