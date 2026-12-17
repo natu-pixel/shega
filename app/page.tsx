@@ -94,7 +94,7 @@ export default function ShegaLandingPage() {
                 <span>{number}</span><h3>{title}</h3><p>{detail}</p>
               </article>
             ))}
-            <a className="shega-service-card shega-service-card-quote" href="#international-artists">
+            <a className="shega-service-card shega-service-card-quote" href="#contact">
               <span>04</span><h3>Request a quote</h3><p>Tell us what you’re planning and let’s make it happen.</p>
               <b aria-hidden="true">↗</b>
             </a>
@@ -130,27 +130,9 @@ export default function ShegaLandingPage() {
 
       <BlogPreview />
 
-      {/* 5. International Artists */}
+      {/* 5. Contact */}
       <section id="contact" className="shega-dark-section">
         <div className="shega-container">
-          <div className="shega-switcher-header">
-            <h2 id="international-artists" className="shega-section-title-lg">INTERNATIONAL<br />ARTISTS</h2>
-            <p className="international-artists-heading-note">CURATED LIVE EXPERIENCES<br />FROM ADDIS ABABA &amp; BEYOND</p>
-          </div>
-
-          <div className="international-artists-gallery" aria-label="International artists and live performances">
-            {[
-              ["photo_2026-10-28_20-28-13.jpg", "International artist performance"],
-              ["photo_2026-10-28_20-28-16.jpg", "Live artist performance"],
-              ["photo_2026-10-28_20-28-18.jpg", "Artist on stage"],
-              ["photo_2026-10-28_20-28-22.jpg", "Live music performance"],
-              ["photo_2026-10-28_20-28-25.jpg", "Artist and audience"],
-              ["photo_2026-10-28_20-28-28.jpg", "International live experience"],
-            ].map(([src, alt], index) => (
-              <img key={src} className={`international-artists-image international-artists-image-${index + 1}`} src={`/international%20artists/${src}`} alt={alt} loading="lazy" decoding="async" />
-            ))}
-          </div>
-
           <div className="shega-contact-grid">
             <div className="shega-contact-left">
               <div>
