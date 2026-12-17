@@ -4,7 +4,8 @@ import { useEffect } from "react";
 import { ScrollStory } from "@/components/scroll-story";
 import { Brand } from "@/components/brand";
 import Navbar from "@/components/Navbar";
-import { CONTACT_CHANNELS, CONTACT_EMAIL, SITE_NAME } from "@/lib/site";
+import { CONTACT_CHANNELS, SITE_NAME } from "@/lib/site";
+import { InquiryForm } from "@/components/inquiry-form";
 import { UpcomingEventCountdown } from "@/components/upcoming-event-countdown";
 import { FeaturedEvents } from "@/components/featured-events";
 import { BlogPreview } from "@/components/blog-preview";
@@ -17,7 +18,7 @@ const stats: readonly { label: string; value: string }[] = [
 
 export default function ShegaLandingPage() {
   useEffect(() => {
-    const targets = Array.from(document.querySelectorAll<HTMLElement>(".blur-reveal"));
+    const targets = Array.from(document.querySelectorAll<HTMLElement>(".blur-reveal, .home-scroll-reveal"));
     if (!("IntersectionObserver" in window)) {
       targets.forEach((target) => target.classList.add("is-visible"));
       return;
@@ -48,7 +49,7 @@ export default function ShegaLandingPage() {
       <ScrollStory />
 
       {/* 2. About */}
-      <section id="about" className="shega-about-section">
+      <section id="about" className="shega-about-section home-scroll-reveal">
         <div className="shega-container shega-about-grid">
           <div>
             <h2 className="shega-about-headline blur-reveal">
@@ -77,7 +78,7 @@ export default function ShegaLandingPage() {
         </div>
       </section>
 
-      <section id="services" className="shega-services-section" aria-labelledby="services-title">
+      <section id="services" className="shega-services-section home-scroll-reveal" aria-labelledby="services-title">
         <div className="shega-container">
           <p className="shega-services-kicker">WHAT WE DO</p>
           <div className="shega-services-heading">
@@ -103,7 +104,7 @@ export default function ShegaLandingPage() {
       </section>
 
       {/* 3. Allies */}
-      <section id="allies" className="shega-allies-section" aria-label="Our allies">
+      <section id="allies" className="shega-allies-section home-scroll-reveal" aria-label="Our allies">
         <div className="shega-container shega-allies-heading">
           <h2>Our Allies</h2>
           <p>Worked with 23+ events across multiple occasions<br />Weddings · Concerts · Festivals · Private Events</p>
@@ -131,7 +132,7 @@ export default function ShegaLandingPage() {
       <BlogPreview />
 
       {/* 5. Contact */}
-      <section id="contact" className="shega-dark-section">
+      <section id="contact" className="shega-dark-section home-scroll-reveal">
         <div className="shega-container">
           <div className="shega-contact-grid">
             <div className="shega-contact-left">
@@ -166,49 +167,8 @@ export default function ShegaLandingPage() {
 
             <div className="shega-form-card">
               <h3 className="shega-form-heading">PLAN AN EXPERIENCE</h3>
-              <p className="shega-contact-subtext">
-                Tell us what you are planning. We will get back to you by email.
-              </p>
-              <form
-                className="shega-inquiry-form"
-                onSubmit={(event) => {
-                  event.preventDefault();
-                  const values = new FormData(event.currentTarget);
-                  const inquiryType = String(values.get("inquiryType") || "Event");
-                  const subject = `${inquiryType} inquiry: ${values.get("project") || "New project"}`;
-                  const body = [
-                    `Inquiry type: ${inquiryType}`,
-                    `Event or artist: ${values.get("project") || "Not provided"}`,
-                    `Event type: ${values.get("eventType") || "Not provided"}`,
-                    `Preferred date: ${values.get("date") || "Not provided"}`,
-                    `Location: ${values.get("location") || "Not provided"}`,
-                    `Estimated audience: ${values.get("audience") || "Not provided"}`,
-                    `Budget range: ${values.get("budget") || "Not provided"}`,
-                    `Name: ${values.get("name")}`,
-                    `Email: ${values.get("email")}`,
-                    "",
-                    String(values.get("brief") || ""),
-                  ].join("\n");
-                  window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-                }}
-              >
-                <div className="shega-form-fields">
-                  <label>What are you planning?<select name="inquiryType" defaultValue="Event"><option>Event</option><option>Artist booking</option><option>Brand activation</option><option>Private event</option></select></label>
-                  <label>Your name<input name="name" autoComplete="name" placeholder="Full name" required /></label>
-                  <label>Email<input name="email" type="email" autoComplete="email" placeholder="you@example.com" required /></label>
-                  <label>Event or artist name<input name="project" placeholder="If known" /></label>
-                  <label>Event type<input name="eventType" placeholder="Concert, festival, launch..." /></label>
-                  <label>Preferred date<input name="date" type="date" /></label>
-                  <label>Location<input name="location" placeholder="City or venue" /></label>
-                  <label>Estimated audience<input name="audience" inputMode="numeric" placeholder="Approximate number" /></label>
-                  <label>Budget range<input name="budget" placeholder="Optional" /></label>
-                  <label className="shega-form-wide">Project details<textarea name="brief" rows={3} placeholder="Goals, requirements, links, or anything we should know" required /></label>
-                </div>
-                <div className="shega-form-actions">
-                  <button className="shega-submit-pill" type="submit">Prepare inquiry email <span aria-hidden="true">↗</span></button>
-                  <span className="shega-form-note">Opens your email app. Review and send your message to {CONTACT_EMAIL}.</span>
-                </div>
-              </form>
+              <p className="shega-contact-subtext">A few quick steps help our production team understand your vision.</p>
+              <InquiryForm />
             </div>
           </div>
         </div>

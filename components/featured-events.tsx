@@ -27,7 +27,7 @@ export function FeaturedEvents() {
   }, []);
 
   return (
-    <section id="events" className="eg-section" aria-label="Featured events">
+    <section id="events" className="eg-section home-scroll-reveal" aria-label="Featured events">
       <EventGallery events={events} />
     </section>
   );

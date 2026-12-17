@@ -55,7 +55,7 @@ export function UpcomingEventCountdown() {
   if (now === null) return null;
   if (!event) {
     return (
-      <section id="upcoming" className="upcoming-countdown-section upcoming-countdown-empty" aria-label="Upcoming events">
+      <section id="upcoming" className="upcoming-countdown-section upcoming-countdown-empty home-scroll-reveal" aria-label="Upcoming events">
         <div>
           <span className="upcoming-countdown-kicker"><i /> WHAT&apos;S NEXT</span>
           <h2>New experiences are on the way.</h2>
@@ -69,7 +69,7 @@ export function UpcomingEventCountdown() {
   if (!countdown && event.status !== "current") return null;
 
   return (
-    <section id="upcoming" className="upcoming-countdown-section" aria-label={event.status === "current" ? "Current featured event" : "Upcoming event countdown"}>
+    <section id="upcoming" className="upcoming-countdown-section home-scroll-reveal" aria-label={event.status === "current" ? "Current featured event" : "Upcoming event countdown"}>
       <div className="upcoming-countdown-card" style={{ backgroundImage: `linear-gradient(90deg, rgba(4, 8, 8, .9) 0%, rgba(4, 8, 8, .72) 48%, rgba(4, 8, 8, .38) 100%), url("${event.image}")` }}>
         <div className="upcoming-countdown-copy">
           <span className="upcoming-countdown-kicker"><i /> {event.status === "current" ? "CURRENTLY FEATURED" : "COMING UP NEXT"}</span>

@@ -19,7 +19,7 @@ export function BlogPreview() {
     : "Latest update";
 
   return (
-    <section id="journal" className="shega-news-section" aria-labelledby="news-title">
+    <section id="journal" className="shega-news-section home-scroll-reveal" aria-labelledby="news-title">
       <div className="shega-container">
         <div className="shega-news-masthead"><span>SHEGA EVENTS&nbsp; / &nbsp;NEWSROOM</span></div>
         <div className="shega-news-heading">
