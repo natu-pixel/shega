@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
+import { useSiteLanguage } from "@/components/language-provider";
 import "./Navbar.css";
 
 export type NavLink = { label: string; href: string }; // href like "#gallery"
@@ -32,6 +33,9 @@ export default function Navbar({
   ctaHref = "#contact",
 }: Props) {
   const pathname = usePathname();
+  const { language, setLanguage } = useSiteLanguage();
+  const translatedLinks = language === "am" ? links.map((link, index) => ({ ...link, label: ["መነሻ", "ስለ እኛ", "ዝግጅቶች", "ዜና", "ቀጣይ", "ጋለሪ", "ያግኙን"][index] ?? link.label })) : links;
+  const translatedCta = language === "am" ? "ያነጋግሩን" : ctaLabel;
   const [scrolled, setScrolled] = useState(false); // past the top -> frosted glass
   const [hidden, setHidden] = useState(false); // hide while scrolling down
   const [open, setOpen] = useState(false); // mobile menu
@@ -96,8 +100,8 @@ export default function Navbar({
             <span>{ctaLabel}</span><span className="nv__cta-arrow" aria-hidden="true">↗</span>
           </a>
 
-          <nav className="nv__links" aria-label="Primary">
-            {links.map((l) => (
+          <nav className="nv__links" aria-label={language === "am" ? "ዋና ማውጫ" : "Primary"}>
+            {translatedLinks.map((l) => (
               <a
                 key={`${l.label}-${l.href}`}
                 href={hrefFor(l.href)}
@@ -109,6 +113,7 @@ export default function Navbar({
           </nav>
 
           <div className="nv__right">
+            <button type="button" className="nv__language" onClick={() => setLanguage(language === "en" ? "am" : "en")} aria-label={language === "en" ? "Switch to Amharic" : "Switch to English"}>{language === "en" ? "አማ" : "EN"}</button>
             <button
               className={`nv__burger ${open ? "is-open" : ""}`}
               onClick={() => setOpen((o) => !o)}
@@ -124,7 +129,7 @@ export default function Navbar({
 
       {/* mobile overlay */}
       <div className={`nv__sheet ${open ? "is-open" : ""}`}>
-        {links.map((l, i) => (
+        {translatedLinks.map((l, i) => (
           <a
             key={l.href}
             href={hrefFor(l.href)}
@@ -139,8 +144,9 @@ export default function Navbar({
           className="nv__sheet-cta"
           onClick={() => setOpen(false)}
         >
-          {ctaLabel}
+          {translatedCta}
         </a>
+        <button type="button" className="nv__sheet-language" onClick={() => setLanguage(language === "en" ? "am" : "en")}>{language === "en" ? "አማርኛ" : "English"}</button>
       </div>
     </>
   );

@@ -9,6 +9,7 @@ import { InquiryForm } from "@/components/inquiry-form";
 import { UpcomingEventCountdown } from "@/components/upcoming-event-countdown";
 import { FeaturedEvents } from "@/components/featured-events";
 import { BlogPreview } from "@/components/blog-preview";
+import { useSiteLanguage } from "@/components/language-provider";
 
 const stats: readonly { label: string; value: string }[] = [
   { label: "HEADQUARTERS", value: "Addis Ababa" },
@@ -17,6 +18,8 @@ const stats: readonly { label: string; value: string }[] = [
 ];
 
 export default function ShegaLandingPage() {
+  const { language } = useSiteLanguage();
+  const am = language === "am";
   useEffect(() => {
     const targets = Array.from(document.querySelectorAll<HTMLElement>(".blur-reveal, .home-scroll-reveal"));
     if (!("IntersectionObserver" in window)) {
@@ -53,18 +56,21 @@ export default function ShegaLandingPage() {
         <div className="shega-container shega-about-grid">
           <div>
             <h2 className="shega-about-headline blur-reveal">
+              {am ? "ከመጀመሪያው ሀሳብ እስከ መጨረሻው ቅጽበት፣ ሰዎችን የሚያገናኙ ልዩ ተሞክሮዎችን የሚፈጥር ገለልተኛ የዝግጅት ኩባንያ።" : <>
               AN INDEPENDENT EVENT COMPANY CREATING EXPERIENCES THAT BRING PEOPLE
               TOGETHER, FROM THE FIRST IDEA TO THE FINAL MOMENT.
+              </>}
             </h2>
           </div>
 
           <div className="shega-about-right">
-            <p className="shega-about-bio">
+            <p className="shega-about-bio">{am ?
+              "ሸጋ ኢቨንትስ ከመጀመሪያው ሀሳብ እስከ መጨረሻው ቅጽበት ኮንሰርቶችን፣ ፌስቲቫሎችን እና የብራንድ ዝግጅቶችን በአዲስ አበባ ያዘጋጃል። ታዳሚዎችን፣ አርቲስቶችን እና ብራንዶችን የማይረሱ ተሞክሮዎች ያገናኛል።" : <>
               Shega Events produces live experiences in Addis Ababa &mdash; concerts,
               festivals and brand activations &mdash; from the first idea to the final
               moment. Our work brings audiences, artists and brands together through
               experiences made to stay with you.
-            </p>
+            </>}</p>
 
             <div className="shega-stats-list">
               {stats.map((stat) => (
@@ -80,10 +86,10 @@ export default function ShegaLandingPage() {
 
       <section id="services" className="shega-services-section home-scroll-reveal" aria-labelledby="services-title">
         <div className="shega-container">
-          <p className="shega-services-kicker">WHAT WE DO</p>
+          <p className="shega-services-kicker">{am ? "አገልግሎቶቻችን" : "WHAT WE DO"}</p>
           <div className="shega-services-heading">
-            <h2 id="services-title" className="fx-typewriter">Ideas into experiences.</h2>
-            <p>From the first brief to the final guest leaving, we bring every moving part together.</p>
+            <h2 id="services-title" className="fx-typewriter">{am ? "ሀሳቦችን ወደ ተሞክሮ እንቀይራለን።" : "Ideas into experiences."}</h2>
+            <p>{am ? "ከመጀመሪያው እቅድ እስከ መጨረሻው እንግዳ፣ ሁሉንም ዝግጅት እናቀናጃለን።" : "From the first brief to the final guest leaving, we bring every moving part together."}</p>
           </div>
           <div className="shega-services-grid">
             {[

@@ -313,6 +313,8 @@ button { border: 0; }
   .shega-hero-image { transform: none; transition: opacity 200ms linear; }
   .shega-hero-progress span { animation: none; }
 }
+html[lang="am"] body { font-family: "Noto Sans Ethiopic", "Abyssinica SIL", "Nyala", var(--font-body), sans-serif; }
+html[lang="am"] .nv__links, html[lang="am"] .nv__sheet { font-family: "Noto Sans Ethiopic", "Abyssinica SIL", "Nyala", sans-serif; }
 
 /* 2. ABOUT */
 .shega-about-section {

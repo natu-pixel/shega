@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Montserrat, Poppins } from "next/font/google";
 import { OG_IMAGE, SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from "@/lib/site";
 import { StructuredData } from "@/components/structured-data";
+import { LanguageProvider } from "@/components/language-provider";
 import "./globals.css";
 
 const montserrat = Montserrat({
@@ -52,7 +53,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="en" className={`${montserrat.variable} ${poppins.variable}`}>
       <body>
         <a className="skip-link" href="#about">Skip to content</a>
-        {children}
+        <LanguageProvider>{children}</LanguageProvider>
         <StructuredData />
       </body>
     </html>
