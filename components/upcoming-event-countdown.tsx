@@ -61,7 +61,7 @@ export function UpcomingEventCountdown() {
           <span className="upcoming-countdown-kicker"><i /> WHAT&apos;S NEXT</span>
           <h2>New experiences are on the way.</h2>
           <p>Follow Shega Events for announcements and upcoming dates.</p>
-          <a href="https://www.instagram.com/shega_events/" target="_blank" rel="noopener noreferrer">Follow @shega_events <span aria-hidden="true">â†—</span></a>
+          <a href="https://www.instagram.com/shega_events/" target="_blank" rel="noopener noreferrer">Follow @shega_events <span aria-hidden="true">↗</span></a>
         </div>
       </section>
     );
@@ -75,9 +75,9 @@ export function UpcomingEventCountdown() {
         <div className="upcoming-countdown-copy">
           <span className="upcoming-countdown-kicker"><i /> {event.status === "current" ? "CURRENTLY FEATURED" : "COMING UP NEXT"}</span>
           <h2>{event.title}</h2>
-          <p>{[event.detail, event.location].filter(Boolean).join(" Â· ")}</p>
+          <p>{[event.detail, event.location].filter(Boolean).join(" · ")}</p>
           <time dateTime={event.date}>{dateLabel(event.date)}</time>
-          <a href={`/events/${event.slug}`}>Event details <span aria-hidden="true">â†—</span></a>
+          <a href={`/events/${event.slug}`}>Event details <span aria-hidden="true">↗</span></a>
         </div>
         {event.status === "upcoming" && countdown && (
           <div className="upcoming-countdown-clock" aria-label={`${countdown.days} days, ${countdown.hours} hours, ${countdown.minutes} minutes until ${event.title}`}>
