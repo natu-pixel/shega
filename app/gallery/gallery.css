@@ -1,11 +1,4 @@
 .gallery-page { min-height: 100svh; color: #10110f; background: #fff; }
-.gallery-page .nv { --text: rgba(18, 25, 20, .72); --text-hi: #12241a; --accent: #ed7624; }
-.gallery-page .nv::before { display: none; }
-.gallery-page .nv__cta { background: #173426; }
-.gallery-page .nv__cta-arrow { color: #173426; }
-.gallery-page .nv__links a { background: rgba(255,255,255,.84); border-color: rgba(18,36,26,.12); }
-.gallery-page .nv.is-glass { background: rgba(255,255,255,.82); border-bottom: 1px solid rgba(18,36,26,.08); }
-.gallery-page .nv__burger i { background: #173426; }
 .gallery-archive { position: relative; display: grid; grid-template-columns: minmax(260px, 20vw) minmax(0, 1fr); align-items: center; gap: clamp(26px, 3vw, 56px); min-height: 100svh; padding: 84px 0 42px clamp(26px, 4.2vw, 68px); overflow: hidden; }
 .gallery-intro { display: flex; flex-direction: column; align-items: flex-start; align-self: stretch; justify-content: center; max-width: 280px; }
 .gallery-kicker { margin: 0 0 28px; color: #73766f; font-size: 8px; font-weight: 700; letter-spacing: .18em; }
