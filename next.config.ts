@@ -13,6 +13,9 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   output: "standalone",
   poweredByHeader: false,
+  experimental: {
+    turbopackFileSystemCacheForDev: false,
+  },
   images: {
     localPatterns: [
       // Frame posters carry a per-chapter ?v=<sha256> revision query.
