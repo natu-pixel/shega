@@ -1,6 +1,22 @@
 import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { FEATURED_EVENTS } from "@/lib/events";
 
+export type EventPlacement = "home-gallery" | "gallery-page" | "countdown" | "services";
+
+export const EVENT_PLACEMENTS: readonly { id: EventPlacement; label: string; description: string }[] = [
+  { id: "home-gallery", label: "Home — Visual Archive", description: "Scrollable photo strip on the homepage" },
+  { id: "gallery-page", label: "Gallery Page", description: "Main /gallery archive page" },
+  { id: "countdown", label: "Home — Featured Banner", description: "Upcoming or current event banner on homepage" },
+  { id: "services", label: "Home — Services Showcase", description: "Photo stack in the Services section" },
+];
+
+export const DEFAULT_EVENT_PLACEMENTS: EventPlacement[] = ["home-gallery", "gallery-page", "countdown"];
+
+export function hasPlacement(event: { placements?: readonly EventPlacement[] }, placement: EventPlacement): boolean {
+  if (!event.placements) return placement !== "services";
+  return event.placements.includes(placement);
+}
+
 export type ManagedEvent = {
   slug: string;
   title: string;
@@ -13,6 +29,7 @@ export type ManagedEvent = {
   instagramUrl: string;
   status: "current" | "upcoming" | "past";
   published: boolean;
+  placements?: EventPlacement[];
   updatedAt?: string;
 };
 
@@ -27,6 +44,7 @@ type StoredMedia = { body: ReadableStream<Uint8Array>; httpEtag: string; writeHt
 export type MediaBucket = {
   put(key: string, value: ReadableStream<Uint8Array>, options?: { httpMetadata?: { contentType?: string; cacheControl?: string } }): Promise<unknown>;
   get(key: string): Promise<StoredMedia | null>;
+  list?(options?: { prefix?: string; limit?: number }): Promise<{ objects: Array<{ key: string }> }>;
 };
 
 export type AdminEnv = {
@@ -146,7 +164,11 @@ export function slugify(value: string) {
 }
 
 function isAllowedImageUrl(value: string) {
-  return value.startsWith("/events/") || value.startsWith("/media/events/") || /^https:\/\//i.test(value);
+  return value.startsWith("/events/") || value.startsWith("/media/") || /^https:\/\//i.test(value);
+}
+
+function isValidPlacement(value: unknown): value is EventPlacement {
+  return value === "home-gallery" || value === "gallery-page" || value === "countdown" || value === "services";
 }
 
 export function validEvent(input: unknown): input is ManagedEvent {
@@ -163,6 +185,7 @@ export function validEvent(input: unknown): input is ManagedEvent {
     && typeof event.instagramUrl === "string" && event.instagramUrl.length <= 1000
     && (event.status === "current" || event.status === "upcoming" || event.status === "past")
     && (event.status !== "upcoming" || /^\d{4}-\d{2}-\d{2}$/.test(event.date))
+    && (event.placements === undefined || (Array.isArray(event.placements) && event.placements.every(isValidPlacement)))
     && typeof event.published === "boolean";
 }
 

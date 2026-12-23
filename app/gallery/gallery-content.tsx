@@ -3,24 +3,33 @@
 import { useEffect, useState, type CSSProperties } from "react";
 import Navbar from "@/components/Navbar";
 import type { EventItem } from "@/components/event-gallery";
+import { hasPlacement } from "@/lib/admin";
 import { getLocalPreviewEvents } from "@/lib/admin-preview";
 import { FEATURED_EVENTS } from "@/lib/events";
 import "./gallery.css";
 
 export default function GalleryContent() {
   const [events, setEvents] = useState<readonly EventItem[]>([]);
-  const [showLastPage, setShowLastPage] = useState(false);
 
   useEffect(() => {
-    setShowLastPage(new URLSearchParams(window.location.search).get("view") === "archive");
     const preview = getLocalPreviewEvents();
     const request = preview
       ? Promise.resolve(preview.filter((event) => event.published))
-      : fetch("/api/events", { cache: "no-store" }).then((response) => response.ok ? response.json() as Promise<EventItem[]> : []);
-    request.then((items) => setEvents(items.map((event) => ({
-      ...event,
-      gallery: [...new Set([event.image, ...(event.gallery ?? [])].filter(Boolean))],
-    })))).catch(() => setEvents(FEATURED_EVENTS));
+      : fetch("/api/events", { cache: "no-store" }).then((response) =>
+          response.ok ? (response.json() as Promise<EventItem[]>) : [],
+        );
+    request
+      .then((items) =>
+        setEvents(
+          items
+            .filter((event) => hasPlacement(event, "gallery-page"))
+            .map((event) => ({
+              ...event,
+              gallery: [...new Set([event.image, ...(event.gallery ?? [])].filter(Boolean))],
+            })),
+        ),
+      )
+      .catch(() => setEvents(FEATURED_EVENTS));
   }, []);
 
   return (

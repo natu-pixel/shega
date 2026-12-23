@@ -1,3 +1,5 @@
+import type { EventPlacement } from "@/lib/admin";
+
 export interface EventItem {
   id?: string;
   slug?: string;
@@ -10,6 +12,7 @@ export interface EventItem {
   image: string;
   gallery?: readonly string[];
   instagramUrl?: string;
+  placements?: readonly EventPlacement[];
 }
 
 export interface EventGalleryOptions {

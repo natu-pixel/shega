@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import { ScrollStory } from "@/components/scroll-story";
+import { ShegaScroll } from "@/components/shega-scroll";
 import { Brand } from "@/components/brand";
 import Navbar from "@/components/Navbar";
 import { CONTACT_CHANNELS, SITE_NAME } from "@/lib/site";
@@ -10,6 +11,7 @@ import { UpcomingEventCountdown } from "@/components/upcoming-event-countdown";
 import { FeaturedEvents } from "@/components/featured-events";
 import { BlogPreview } from "@/components/blog-preview";
 import { useSiteLanguage } from "@/components/language-provider";
+import { SiteLoader } from "@/components/site-loader";
 
 const stats: readonly { label: string; value: string }[] = [
   { label: "HEADQUARTERS", value: "Addis Ababa" },
@@ -47,6 +49,7 @@ export default function ShegaLandingPage() {
 
   return (
     <main className="shega-page">
+      <SiteLoader />
       <Navbar />
       {/* The opening cover is the first frame of the scroll-driven hero story. */}
       <ScrollStory />
@@ -84,30 +87,9 @@ export default function ShegaLandingPage() {
         </div>
       </section>
 
-      <section id="services" className="shega-services-section home-scroll-reveal" aria-labelledby="services-title">
-        <div className="shega-container">
-          <p className="shega-services-kicker">{am ? "አገልግሎቶቻችን" : "WHAT WE DO"}</p>
-          <div className="shega-services-heading">
-            <h2 id="services-title" className="fx-typewriter">{am ? "ሀሳቦችን ወደ ተሞክሮ እንቀይራለን።" : "Ideas into experiences."}</h2>
-            <p>{am ? "ከመጀመሪያው እቅድ እስከ መጨረሻው እንግዳ፣ ሁሉንም ዝግጅት እናቀናጃለን።" : "From the first brief to the final guest leaving, we bring every moving part together."}</p>
-          </div>
-          <div className="shega-services-grid">
-            {[
-              ["01", "Event management", "End-to-end planning, production and delivery."],
-              ["02", "Event coordination", "Calm, detail-led coordination on the day."],
-              ["03", "Experiential marketing", "ATL and BTL experiences that connect brands with people."],
-            ].map(([number, title, detail]) => (
-              <article className="shega-service-card" key={number}>
-                <span>{number}</span><h3>{title}</h3><p>{detail}</p>
-              </article>
-            ))}
-            <a className="shega-service-card shega-service-card-quote" href="#contact">
-              <span>04</span><h3>Request a quote</h3><p>Tell us what you’re planning and let’s make it happen.</p>
-              <b aria-hidden="true">↗</b>
-            </a>
-          </div>
-        </div>
-      </section>
+      <ShegaScroll />
+
+
 
       {/* 3. Allies */}
       <section id="allies" className="shega-allies-section home-scroll-reveal" aria-label="Our allies">

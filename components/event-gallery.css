@@ -1,71 +1,344 @@
+/* ==========================================================================
+   Event Gallery — Scroll-pinned horizontal track & compact preview modal
+   ========================================================================== */
+
 .eg-section {
   position: relative;
-  height: calc(500svh + 1px);
-  background: #050505;
+  background: #fff;
 }
 
 .eg-root {
-  --eg-accent: #ff5c00;
-  --eg-text: #33def4;
-  --eg-panel: rgba(1, 1, 42, 0.86);
   position: sticky;
   top: 0;
   width: 100%;
   height: 100svh;
   overflow: hidden;
-  background: #050505;
+  background: #fff;
+  color: #171614;
   isolation: isolate;
 }
 
-.eg-canvas {
-  position: absolute;
-  z-index: 0;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  display: block;
-  touch-action: pan-y;
-  cursor: grab;
+.va {
+  position: relative;
+  background: #fff;
+  color: #171614;
+  font-family: var(--font-heading), Montserrat, system-ui, sans-serif;
 }
 
-.eg-heading {
+.va-pin {
+  position: sticky;
+  top: 0;
+  display: flex;
+  align-items: center;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  background: #fff;
+}
+
+/* Top label & bottom counter */
+.va-label,
+.va-count {
   position: absolute;
-  z-index: 2;
-  top: clamp(24px, 5vh, 54px);
-  left: clamp(20px, 5vw, 72px);
+  right: 0;
+  left: 0;
   margin: 0;
-  color: var(--eg-text);
-  font-size: clamp(12px, 1.2vw, 16px);
-  font-weight: 600;
-  letter-spacing: .22em;
+  color: #81796f;
+  text-align: center;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.17em;
   text-transform: uppercase;
 }
 
-.eg-overlay {
-  position: absolute;
-  z-index: 2;
-  left: clamp(20px, 5vw, 72px);
-  bottom: clamp(24px, 6vh, 64px);
-  max-width: min(92%, 560px);
-  padding: 12px 22px 12px 18px;
-  color: #fff;
-  background: linear-gradient(90deg, rgba(5, 7, 8, .8), rgba(5, 7, 8, .32) 76%, transparent);
-  border: 0;
-  border-left: 2px solid #f07832;
+.va-label {
+  top: clamp(22px, 5vh, 54px);
 }
 
-.eg-overlay .eg-title { margin: 0 0 7px; color: #fff; font-size: clamp(28px, 4.2vw, 54px); line-height: .94; letter-spacing: -.055em; text-transform: uppercase; }
-.eg-overlay .eg-meta { margin: 0 0 14px; color: rgba(255,255,255,.72); font-size: 10px; letter-spacing: .16em; text-transform: uppercase; }
-.eg-overlay .eg-cta { display: inline-flex; align-items: center; gap: 14px; padding: 0 0 5px; color: #fff; background: transparent; border-bottom: 1px solid #f07832; text-decoration: none; font-size: 10px; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; transition: color .2s ease; }
-.eg-overlay .eg-cta:hover, .eg-overlay .eg-cta:focus-visible { color: #ff9a5e; }
-.eg-sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; list-style: none; }
-.eg-sr-only a:focus { position: fixed; top: 8px; left: 8px; width: auto; height: auto; padding: 8px 12px; color: var(--eg-text); background: var(--eg-panel); z-index: 10; }
+.va-count {
+  bottom: clamp(20px, 5vh, 48px);
+  color: #171614;
+}
 
-@media (max-width: 640px) {
-  .eg-heading { top: 20px; left: 18px; }
-  .eg-overlay { left: 16px; bottom: 18px; padding: 16px 18px; }
+.va-count i {
+  margin: 0 8px;
+  color: #c4beb5;
+  font-style: normal;
+}
+
+/* Horizontal card track */
+.va-track {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 2vw, 30px);
+  will-change: transform;
+}
+
+.va-card {
+  position: relative;
+  display: flex;
+  flex: none;
+  align-items: flex-end;
+  width: min(24vw, 46vh);
+  min-width: 220px;
+  aspect-ratio: 3 / 4;
+  padding: 16px;
+  border: 0;
+  border-radius: 2px;
+  background-color: #e8e5df;
+  background-position: center;
+  background-size: cover;
+  color: #fff;
+  text-align: left;
+  cursor: pointer;
+  text-shadow: 0 2px 14px #000;
+  transition: transform 0.8s cubic-bezier(0.76, 0, 0.24, 1), filter 0.3s;
+}
+
+.va-card::before {
+  position: absolute;
+  inset: 40% 0 0;
+  background: linear-gradient(transparent, #0009);
+  content: "";
+}
+
+.va-card span {
+  position: relative;
+  font-size: clamp(17px, 1.8vw, 25px);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.035em;
+  text-transform: uppercase;
+}
+
+.va-card:first-child {
+  transform: scale(1.12);
+}
+
+.va-card:nth-child(2) {
+  transform: translateY(4vh) scale(0.82);
+}
+
+.va-card:nth-child(3) {
+  transform: translateY(7vh) scale(0.72);
+}
+
+.va-card:nth-child(n + 4) {
+  transform: translateY(10vh) scale(0.64);
+}
+
+.va-track.level .va-card {
+  transform: none;
+}
+
+.va-track:hover .va-card {
+  filter: brightness(0.78);
+}
+
+.va-track .va-card:hover,
+.va-card:focus-visible {
+  filter: none;
+}
+
+/* Compact photo preview modal */
+.va-full {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  overflow: auto;
+  padding: 24px;
+  background: rgba(17, 17, 17, 0.6);
+  color: #171614;
+  backdrop-filter: blur(5px);
+}
+
+.va-dismiss-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: transparent;
+  cursor: zoom-out;
+}
+
+.va-detail-card {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  width: min(92vw, 540px);
+  max-height: calc(100svh - 48px);
+  overflow: auto;
+  padding: 14px;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.28);
+  animation: va-grow 0.28s cubic-bezier(0.2, 0.75, 0.25, 1) both;
+}
+
+.va-detail-image {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: clamp(210px, 40svh, 340px);
+  margin: 0 auto;
+  border-radius: 6px;
+  object-fit: contain;
+}
+
+.va-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 4px 4px;
+}
+
+.va-title h2 {
+  margin: 0 0 5px;
+  font-size: clamp(18px, 2.4vw, 26px);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+}
+
+.va-title p {
+  margin: 0;
+  color: #81796f;
+  font-size: 11px;
+}
+
+.va-title a {
+  flex: none;
+  color: #c65319;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.va-close {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  z-index: 2;
+  width: 34px;
+  height: 34px;
+  border: 1px solid #fff;
+  border-radius: 50%;
+  background: rgba(23, 22, 20, 0.8);
+  color: #fff;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.va-thumbs {
+  display: flex;
+  justify-content: flex-start;
+  gap: 8px;
+  padding: 12px 4px 3px;
+  overflow-x: auto;
+}
+
+.va-thumbs button {
+  flex: none;
+  width: clamp(44px, 5.5vw, 68px);
+  aspect-ratio: 4 / 3;
+  border: 0;
+  border-radius: 2px;
+  background-color: #ddd;
+  background-position: center;
+  background-size: cover;
+  cursor: pointer;
+  opacity: 0.68;
+  animation: va-up 0.45s ease backwards;
+}
+
+.va-thumbs button.on {
+  outline: 2px solid #e4601f;
+  outline-offset: 2px;
+  opacity: 1;
+}
+
+@keyframes va-grow {
+  from {
+    transform: scale(0.88);
+    opacity: 0;
+  }
+}
+
+@keyframes va-up {
+  from {
+    transform: translateY(24px);
+    opacity: 0;
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 760px) {
+  .va-card {
+    width: clamp(210px, 58vw, 320px);
+    min-width: 0;
+  }
+
+  .va-card:first-child {
+    transform: scale(1.06);
+  }
+
+  .va-card:nth-child(2) {
+    transform: translateY(2vh) scale(0.88);
+  }
+
+  .va-card:nth-child(3) {
+    transform: translateY(4vh) scale(0.8);
+  }
+
+  .va-card:nth-child(n + 4) {
+    transform: translateY(6vh) scale(0.72);
+  }
+
+  .va-label {
+    font-size: 9px;
+  }
+
+  .va-count {
+    bottom: 20px;
+  }
+
+  .va-full {
+    padding: 12px;
+  }
+
+  .va-detail-card {
+    width: min(100%, 420px);
+    max-height: calc(100svh - 24px);
+    padding: 10px;
+  }
+
+  .va-detail-image {
+    max-height: clamp(180px, 34svh, 260px);
+  }
+
+  .va-title {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .va-close {
+    top: 14px;
+    right: 14px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .eg-overlay .eg-cta { transition: none; }
+  .va * {
+    animation: none !important;
+    transition: none !important;
+  }
 }

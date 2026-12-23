@@ -20,8 +20,12 @@ export const FEATURED_EVENTS = [
     detail: "Live experience",
     description:
       "A look inside ETFC through the crowd, the setting, and the moments captured by Shega Events.",
-    image: "/events/etfc.png",
-    gallery: ["/events/etfc.png"],
+    image: "/events/ETFC_193.webp",
+    gallery: [
+      "/events/ETFC_193.webp",
+      "/events/ETFC_264.webp",
+      "/events/ETFC_304.webp",
+    ],
     instagramUrl: "https://www.instagram.com/reel/DdgDHmgMLJf/",
   },
   {

@@ -9,7 +9,12 @@ export function getLocalPreviewEvents(): ManagedEvent[] | null {
     const saved = window.localStorage.getItem(STORAGE_KEY);
     if (saved) {
       const events = JSON.parse(saved) as ManagedEvent[];
-      return Array.isArray(events) ? events : [];
+      if (!Array.isArray(events)) return [];
+      return events.map((event) => ({
+        ...event,
+        image: event.image === "/events/etfc.png" ? "/events/ETFC_193.webp" : event.image,
+        gallery: event.gallery.map((img) => (img === "/events/etfc.png" ? "/events/ETFC_193.webp" : img)),
+      }));
     }
     const initial = FEATURED_EVENTS.map((event): ManagedEvent => ({
       slug: event.slug,

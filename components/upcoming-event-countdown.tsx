@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { getLocalPreviewEvents } from "@/lib/admin-preview";
-import type { ManagedEvent } from "@/lib/admin";
+import { hasPlacement, type ManagedEvent } from "@/lib/admin";
 
 type Countdown = { days: number; hours: number; minutes: number; seconds: number };
 
@@ -35,9 +35,10 @@ export function UpcomingEventCountdown() {
       ? Promise.resolve(preview.filter((item) => item.published))
       : fetch("/api/events", { cache: "no-store" }).then((response) => response.ok ? response.json() as Promise<ManagedEvent[]> : []);
     load.then((events) => {
-      const current = events.filter((item) => item.status === "current" && item.published && /^\d{4}-\d{2}-\d{2}$/.test(item.date))
+      const visible = events.filter((item) => item.published && hasPlacement(item, "countdown") && /^\d{4}-\d{2}-\d{2}$/.test(item.date));
+      const current = visible.filter((item) => item.status === "current")
         .sort((a, b) => b.date.localeCompare(a.date))[0];
-      const next = events.filter((item) => item.status === "upcoming" && item.published && /^\d{4}-\d{2}-\d{2}$/.test(item.date))
+      const next = visible.filter((item) => item.status === "upcoming")
         .sort((a, b) => a.date.localeCompare(b.date))[0];
       const featured = current ?? next;
       if (featured) setEvent(featured);
