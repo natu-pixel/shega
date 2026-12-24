@@ -8,8 +8,8 @@
   --line:         rgba(255, 255, 255, 0.10);
 
   /* Font variables (set by next/font on <html>) */
-  --font-heading: var(--font-montserrat), "Montserrat", Arial, sans-serif;
-  --font-body:    var(--font-poppins), "Poppins", Arial, sans-serif;
+  --font-heading: var(--font-space-grotesk), "Space Grotesk", Arial, sans-serif;
+  --font-body:    var(--font-space-grotesk), "Space Grotesk", Arial, sans-serif;
 
   /* Micro type */
   --text-xs: 0.64rem;    /* ~10px */
@@ -111,8 +111,8 @@ button { border: 0; }
 .shega-story-wordmark { position: absolute; right: var(--gutter); bottom: clamp(25px, 5vh, 52px); left: var(--gutter); color: #fff; text-shadow: 0 3px 24px rgba(0,0,0,.3); }
 .shega-story-wordmark > span { display: block; margin-bottom: 4px; font-size: clamp(17px, 2.4vw, 26px); font-weight: 500; }
 .shega-story-wordmark h1 { display: block; width: max-content; max-width: none; margin: 0; font-size: clamp(42px, 9.2vw, 124px); font-weight: 900; line-height: .88; letter-spacing: -.075em; white-space: nowrap; }
-.shega-story-wordmark sup { display: inline; margin-left: .08em; font-size: .22em; line-height: 0; letter-spacing: 0; vertical-align: super; }
-.hero-intro .shega-story-wordmark h1 { font-size: clamp(54px, 10.5vw, 142px) !important; line-height: .88; white-space: nowrap; }
+.shega-story-wordmark sup { display: inline-block; margin-left: .12em; font-size: .26em; line-height: 1; letter-spacing: 0; vertical-align: top; }
+.hero-intro .shega-story-wordmark h1 { display: block; font-size: clamp(54px, 10.5vw, 142px) !important; line-height: .88; white-space: nowrap; }
 .intro-top { display: contents; }
 .intro-top > p {
   position: absolute;
@@ -316,18 +316,6 @@ button { border: 0; }
 html[lang="am"] body { font-family: "Noto Sans Ethiopic", "Abyssinica SIL", "Nyala", var(--font-body), sans-serif; }
 html[lang="am"] .nv__links, html[lang="am"] .nv__sheet { font-family: "Noto Sans Ethiopic", "Abyssinica SIL", "Nyala", sans-serif; }
 .shega-lock { overflow:hidden; }
-.shega-loader { position:fixed; inset:0; z-index:99999; display:flex; align-items:center; justify-content:center; overflow:hidden; background:#0a0a0a; color:#fff; transition:transform .8s cubic-bezier(.76,0,.24,1); }
-.shega-loader.is-exiting { transform:translateY(-101%); }
-.shega-loader-logo { display:flex; align-items:center; gap:.35em; font-family:var(--font-heading),Montserrat,Arial,sans-serif; font-size:clamp(26px,4vw,58px); font-weight:900; line-height:1.2; letter-spacing:-.055em; white-space:nowrap; animation:shega-loader-fill 1.3s .2s ease-out both; }
-.shega-loader-logo sup { position:relative; top:-.2em; margin-left:.08em; font-size:.32em; letter-spacing:0; }
-.shega-loader-mark { width:1em; height:1em; overflow:visible; }
-.shega-loader-mark ellipse { fill:#333; animation:shega-loader-petal .15s ease forwards; }
-.shega-loader-status { position:absolute; right:0; bottom:6%; left:0; min-height:11px; text-align:center; font-size:11px; font-weight:600; letter-spacing:.16em; text-transform:uppercase; }
-.shega-loader-bar { position:absolute; right:0; bottom:0; left:0; height:2px; transform:scaleX(0); transform-origin:left; background:#fff; animation:shega-loader-progress 2.6s .15s ease forwards; }
-@keyframes shega-loader-fill { from { opacity:.35; clip-path:inset(0 100% 0 0); } to { opacity:1; clip-path:inset(0 0 0 0); } }
-@keyframes shega-loader-petal { to { fill:#fff; } }
-@keyframes shega-loader-progress { to { transform:scaleX(1); } }
-@media (prefers-reduced-motion: reduce) { .shega-loader { transition:opacity .3s ease; } .shega-loader.is-exiting { transform:none; opacity:0; } .shega-loader-logo,.shega-loader-mark ellipse,.shega-loader-bar { animation:none; } .shega-loader-logo { clip-path:none; opacity:1; } }
 .ss { height:600vh; background:#fff; color:#1a1815; font-family:var(--font-heading),system-ui,sans-serif; }
 .ss-pin { position:sticky; top:0; display:grid; grid-template-columns:1.6fr 1fr; gap:4vw; box-sizing:border-box; height:100vh; height:100svh; padding:6vh 4vw; overflow:hidden; }
 .ss-stage { position:relative; display:flex; align-items:center; justify-content:center; min-height:0; border-radius:20px; background:#fff; }
@@ -830,6 +818,7 @@ html[lang="am"] .nv__links, html[lang="am"] .nv__sheet { font-family: "Noto Sans
 .shega-footer-marquee { position: relative; width: 100vw; margin-left: calc(50% - 50vw); overflow: hidden; padding: 30px 0 24px; border-bottom: 1px solid rgba(255,255,255,.12); }
 .shega-footer-marquee-track { display: flex; width: max-content; animation: footerMarquee 28s linear infinite; }
 .shega-footer-marquee-track span { flex: none; color: rgba(255,255,255,.92); font-family: var(--font-heading); font-size: clamp(44px, 8.5vw, 128px); font-weight: 900; letter-spacing: -.075em; line-height: .9; white-space: nowrap; }
+.shega-footer-marquee-track sup { display: inline-block; margin-left: .12em; font-size: .26em; line-height: 1; letter-spacing: 0; vertical-align: top; }
 .shega-footer-marquee-track i { display: inline-block; margin: 0 .1em; color: var(--orange); font-style: normal; animation: footerSpark 2.2s ease-in-out infinite; }
 .shega-footer-rule { display: flex; height: 24px; align-items: center; gap: 5px; margin: 24px 0 32px; }
 .shega-footer-rule span { height: 2px; flex: 1; background: rgba(255,255,255,.16); transform-origin: center; animation: footerPulse 1.1s ease-in-out infinite alternate; }
