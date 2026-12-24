@@ -1,21 +1,14 @@
 import type { Metadata, Viewport } from "next";
-import { Montserrat, Poppins } from "next/font/google";
+import localFont from "next/font/local";
 import { OG_IMAGE, SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from "@/lib/site";
 import { StructuredData } from "@/components/structured-data";
 import { LanguageProvider } from "@/components/language-provider";
 import "./globals.css";
 
-const montserrat = Montserrat({
-  subsets: ["latin"],
-  weight: ["400", "500", "700", "900"],
-  variable: "--font-montserrat",
-  display: "swap",
-});
-
-const poppins = Poppins({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
-  variable: "--font-poppins",
+const spaceGrotesk = localFont({
+  src: "./fonts/SpaceGrotesk-VariableFont_wght.ttf",
+  weight: "300 700",
+  variable: "--font-space-grotesk",
   display: "swap",
 });
 
@@ -50,7 +43,7 @@ export const viewport: Viewport = { themeColor: "#0A0A0A" };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${montserrat.variable} ${poppins.variable}`}>
+    <html lang="en" className={spaceGrotesk.variable}>
       <body>
         <a className="skip-link" href="#about">Skip to content</a>
         <LanguageProvider>{children}</LanguageProvider>

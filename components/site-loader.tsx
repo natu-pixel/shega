@@ -115,10 +115,10 @@ const css = `
 .so-logo .m2{--f:translateX(120px) rotate(25deg);animation-delay:.55s!important}
 .so-logo .m3{--f:rotate(-120deg) scale(.4);animation-delay:1.3s!important}
 .so-logo .m1,.so-logo .m2,.so-logo .m3{transform-box:fill-box;transform-origin:center}
-.so-logo text{fill:#1a1815;font:700 62px var(--font-space-grotesk),"Space Grotesk",system-ui,sans-serif;animation:so-fade 1s 2.2s both}
+.so-logo text{fill:#1a1815;font-family:var(--font-space-grotesk,"Space Grotesk"),"Space Grotesk",system-ui,sans-serif;font-size:62px;font-weight:700;animation:so-fade 1s 2.2s both}
 @keyframes so-part{from{opacity:0;transform:var(--f)}}
 @keyframes so-fade{from{opacity:0}}
-.so-logo span{font:800 clamp(24px,5.2vw,68px)/1 var(--font-space-grotesk),"Space Grotesk",system-ui,sans-serif;text-transform:uppercase;letter-spacing:-.05em;white-space:nowrap}
+.so-logo span{font-family:var(--font-space-grotesk,"Space Grotesk"),"Space Grotesk",system-ui,sans-serif;font-size:clamp(24px,5.2vw,68px);font-weight:700;line-height:1;text-transform:uppercase;letter-spacing:-.05em;white-space:nowrap}
 .so-logo i{display:inline-block;font-style:normal;transform-origin:50% 100%;animation:so-letter 1.2s cubic-bezier(.3,.7,.3,1) both}
 .so-logo sup{font-size:.28em;vertical-align:top;letter-spacing:0;animation:so-pop .9s 2.5s both}
 @keyframes so-draw{to{stroke-dashoffset:0}}
